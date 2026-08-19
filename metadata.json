@@ -1,0 +1,8 @@
+{
+  "name": "Cybersecurity Education Platform",
+  "description": "Local cybersecurity learning, simulation, and authorization analysis platform (مرصد).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
