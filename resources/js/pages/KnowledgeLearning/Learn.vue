@@ -392,13 +392,9 @@ const outcomeLabel = (outcome: string | null): string => {
                       <p v-if="item.lab_preview.summary_ar" class="mt-3 text-xs leading-6 text-violet-100/70">
                         {{ item.lab_preview.summary_ar }}
                       </p>
-                      <button
-                        type="button"
-                        disabled
-                        class="mt-4 w-full cursor-not-allowed rounded-lg border border-violet-800 px-3 py-2 text-xs font-bold text-violet-300 opacity-70"
-                      >
-                        تشغيل المختبر
-                      </button>
+                      <div class="mt-4 w-full rounded-lg border border-violet-800 px-3 py-2 text-center text-xs font-bold text-violet-300 opacity-70">
+                        معاينة المختبر
+                      </div>
                     </aside>
                   </div>
 

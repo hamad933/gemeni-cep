@@ -128,11 +128,11 @@ describe('Progress & Evidence governed workspace', () => {
 
     await wrapper.get('.canonical-group .record-row').trigger('click');
     const evidenceDetail = wrapper.get('[data-testid="evidence-detail"]');
-    expect(evidenceDetail.text()).toContain('Evidence Lifecycle');
+    expect(evidenceDetail.text()).toContain('دورة حياة الدليل');
     expect(evidenceDetail.text()).toContain('ACTIVE');
-    expect(evidenceDetail.text()).toContain('Review Status');
+    expect(evidenceDetail.text()).toContain('حالة المراجعة');
     expect(evidenceDetail.text()).toContain('UNREVIEWED');
-    expect(evidenceDetail.text()).toContain('Effective Review Decision');
+    expect(evidenceDetail.text()).toContain('قرار المراجعة المعتمد');
     expect(evidenceDetail.text()).toContain('NONE');
   });
 

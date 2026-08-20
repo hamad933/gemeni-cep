@@ -172,9 +172,9 @@ const panelTitle = computed(() => {
     revision: 'إنشاء Superseding Evidence Revision',
     finding: 'تسجيل Review Finding',
     decision: 'إصدار Review Decision',
-    mastery: 'إلحاق Mastery State',
-    portfolio: 'إنشاء Portfolio View',
-    'portfolio-add': 'إضافة Canonical Evidence Reference',
+    mastery: 'تقييم الإتقان',
+    portfolio: 'إنشاء ملف إنجاز',
+    'portfolio-add': 'إضافة دليل',
   };
   return panel.value ? titles[panel.value] : '';
 });
@@ -397,13 +397,13 @@ function removePortfolioItem(): void {
         </template>
 
         <button v-else-if="surface === 'mastery'" class="button primary" type="button" @click="openMastery">
-          إلحاق Mastery State
+          تقييم الإتقان
         </button>
 
         <template v-else>
-          <button class="button secondary" type="button" @click="panel = 'portfolio'">إنشاء Portfolio View</button>
+          <button class="button secondary" type="button" @click="panel = 'portfolio'">إنشاء ملف إنجاز</button>
           <button class="button primary" type="button" :disabled="!selectedPortfolio || !evidence.length" @click="openPortfolioAdd">
-            إضافة Evidence Reference
+            إضافة دليل
           </button>
           <button class="button ghost" type="button" :disabled="!selectedPortfolioItem" @click="removePortfolioItem">إزالة المرجع</button>
         </template>
@@ -460,7 +460,7 @@ function removePortfolioItem(): void {
             </div>
 
             <div class="browser-group canonical-group">
-              <div class="browser-title"><span>Canonical Evidence</span><bdi dir="ltr">{{ evidence.length }}</bdi></div>
+              <div class="browser-title"><span>الأدلة المعتمدة</span><bdi dir="ltr">{{ evidence.length }}</bdi></div>
               <button
                 v-for="item in evidence"
                 :key="item.id"
@@ -522,7 +522,7 @@ function removePortfolioItem(): void {
           <article v-else-if="selectedEvidence" class="object-workbench" data-testid="evidence-detail">
             <div class="object-heading">
               <div>
-                <p class="eyebrow">Canonical Evidence · sealed</p>
+                <p class="eyebrow">دليل معتمد · مختوم</p>
                 <h3>{{ selectedEvidence.title }}</h3>
               </div>
               <bdi dir="ltr" class="state">R{{ selectedEvidence.current_revision_number }}</bdi>
@@ -533,12 +533,12 @@ function removePortfolioItem(): void {
               <p class="muted">{{ selectedEvidence.summary }}</p>
             </section>
             <div class="dimension-grid" aria-label="أبعاد حالة Evidence المستقلة">
-              <section class="dimension-card"><span>Evidence Lifecycle</span><bdi dir="ltr">{{ selectedEvidence.lifecycle_state }}</bdi></section>
-              <section class="dimension-card"><span>Review Status</span><bdi dir="ltr">{{ selectedEvidence.review_status }}</bdi></section>
-              <section class="dimension-card"><span>Effective Review Decision</span><bdi dir="ltr">{{ selectedEvidence.effective_review_decision }}</bdi></section>
+              <section class="dimension-card"><span>دورة حياة الدليل</span><bdi dir="ltr">{{ selectedEvidence.lifecycle_state }}</bdi></section>
+              <section class="dimension-card"><span>حالة المراجعة</span><bdi dir="ltr">{{ selectedEvidence.review_status }}</bdi></section>
+              <section class="dimension-card"><span>قرار المراجعة المعتمد</span><bdi dir="ltr">{{ selectedEvidence.effective_review_decision }}</bdi></section>
             </div>
             <section class="detail-block">
-              <span class="label">Sealed Revision History</span>
+              <span class="label">سجل التعديلات المختومة</span>
               <ol class="timeline-list">
                 <li v-for="item in selectedEvidence.revisions" :key="item.id">
                   <span class="timeline-marker" aria-hidden="true"></span>
@@ -654,14 +654,14 @@ function removePortfolioItem(): void {
             <section class="detail-block">
               <span class="label">سجل تقييم الإتقان</span>
               <ol class="causal-steps">
-                <li><span class="step-number">01</span><div><strong>Mastery Policy</strong><bdi dir="ltr">{{ selectedMastery.policy_revision_id }}</bdi></div></li>
-                <li><span class="step-number">02</span><div><strong>Effective Review Decisions</strong><ul class="reference-list"><li v-for="id in selectedMastery.review_decision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li></ul></div></li>
-                <li><span class="step-number">03</span><div><strong>Supporting Evidence</strong><ul class="reference-list"><li v-for="id in selectedMastery.supporting_evidence_revision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li></ul></div></li>
-                <li><span class="step-number">04</span><div><strong>Contradicting Evidence</strong><ul class="reference-list"><li v-for="id in selectedMastery.contradicting_evidence_revision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li><li v-if="!selectedMastery.contradicting_evidence_revision_ids.length" class="muted">لا توجد مراجع متعارضة مسجلة.</li></ul></div></li>
+                <li><span class="step-number">01</span><div><strong>سياسة التقييم</strong><bdi dir="ltr">{{ selectedMastery.policy_revision_id }}</bdi></div></li>
+                <li><span class="step-number">02</span><div><strong>قرارات المراجعة المعتمدة</strong><ul class="reference-list"><li v-for="id in selectedMastery.review_decision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li></ul></div></li>
+                <li><span class="step-number">03</span><div><strong>الأدلة الداعمة</strong><ul class="reference-list"><li v-for="id in selectedMastery.supporting_evidence_revision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li></ul></div></li>
+                <li><span class="step-number">04</span><div><strong>الأدلة المتعارضة</strong><ul class="reference-list"><li v-for="id in selectedMastery.contradicting_evidence_revision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li><li v-if="!selectedMastery.contradicting_evidence_revision_ids.length" class="muted">لا توجد مراجع متعارضة مسجلة.</li></ul></div></li>
               </ol>
             </section>
           </article>
-          <div v-else class="empty-workbench">لا توجد Mastery State لعرضها.</div>
+          <div v-else class="empty-workbench">لا يوجد تقييم إتقان لعرضه.</div>
         </div>
 
         <div v-else class="workbench-grid portfolio-grid">
@@ -704,7 +704,7 @@ function removePortfolioItem(): void {
               </div>
             </section>
           </article>
-          <div v-else class="empty-workbench">أنشئ أو اختر Portfolio View.</div>
+          <div v-else class="empty-workbench">أنشئ ملف إنجاز أو اختر ملفًا موجودًا.</div>
         </div>
       </section>
 
@@ -759,7 +759,7 @@ function removePortfolioItem(): void {
 
     <section v-if="panel" class="bottom-workspace panel" aria-label="مساحة العمل المؤقتة">
       <div class="bottom-header">
-        <div><p class="eyebrow">Temporary Deep Workspace</p><h2>{{ panelTitle }}</h2></div>
+        <div><p class="eyebrow">إجراء العمل</p><h2>{{ panelTitle }}</h2></div>
         <button class="button ghost" type="button" @click="panel = null">إغلاق</button>
       </div>
 
@@ -805,20 +805,20 @@ function removePortfolioItem(): void {
         <label>Freshness<select v-model="masteryForm.freshness_status" dir="ltr"><option>CURRENT</option><option>REVALIDATION_REQUIRED</option></select></label>
         <label class="wide">المسوّغ<textarea v-model="masteryForm.rationale" required /></label>
         <p class="wide form-note"><bdi dir="ltr">MASTERED + REVALIDATION_REQUIRED</bdi> حالة قانونية؛ البعدان مستقلان.</p>
-        <button class="button primary form-submit" type="submit">Append Mastery State</button>
+        <button class="button primary form-submit" type="submit">حفظ التقييم</button>
       </form>
 
       <form v-else-if="panel === 'portfolio'" class="form-grid" @submit.prevent="portfolioForm.post('/progress/portfolio', { onSuccess: () => (panel = null) })">
         <label>اسم العرض<input v-model="portfolioForm.name" required /></label>
         <label>View Scope<input v-model="portfolioForm.view_scope" dir="ltr" /></label>
         <label>Grouping<input v-model="portfolioForm.grouping" dir="ltr" required /></label>
-        <button class="button primary form-submit" type="submit">إنشاء Reference Projection</button>
+        <button class="button primary form-submit" type="submit">إنشاء ملف إنجاز</button>
       </form>
 
       <form v-else-if="panel === 'portfolio-add' && selectedPortfolio" class="form-grid" @submit.prevent="portfolioAdd.post(`/progress/portfolio/${selectedPortfolio.id}/evidence`, { onSuccess: () => (panel = null) })">
         <label>Evidence<select v-model="portfolioAdd.evidence_id"><option v-for="item in evidence" :key="item.id" :value="item.id">{{ item.title }}</option></select></label>
         <label class="wide">ملاحظة<textarea v-model="portfolioAdd.annotation" /></label>
-        <button class="button primary form-submit" type="submit">إضافة Canonical Reference</button>
+        <button class="button primary form-submit" type="submit">إضافة دليل</button>
       </form>
     </section>
   </main>
