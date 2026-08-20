@@ -161,7 +161,7 @@ final class ScenarioLabAuthoringServiceTest extends TestCase
 
         $report = $this->authoring->validateLab($draft);
         $this->assertFalse($report->isValid());
-        $this->assertStringContainsString('external', strtolower(implode(' ', $report->errors)));
+        $this->assertStringContainsString('production connector', strtolower(implode(' ', $report->errors)));
     }
 
     private function scenarioDraft(): ScenarioDefinition

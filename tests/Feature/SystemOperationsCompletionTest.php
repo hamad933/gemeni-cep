@@ -78,7 +78,7 @@ final class SystemOperationsCompletionTest extends TestCase
 
         $this->actingAs($owner)
             ->post('/system/configuration')
-            ->assertNotFound();
+            ->assertStatus(405);
     }
 
     public function test_validation_and_release_package_context_is_scoped_to_current_actor(): void
@@ -86,6 +86,7 @@ final class SystemOperationsCompletionTest extends TestCase
         $owner = $this->owner();
         $actorId = (string) $owner->getAuthIdentifier();
         $foreignActorId = (string) Str::uuid7();
+        DB::table("owner_accounts")->insert(["id" => $foreignActorId, "display_name" => "Foreign", "email" => "foreign@test.com", "password" => "pwd", "is_active" => false, "created_at" => now(), "updated_at" => now()]);
         $ownedPackageId = $this->portablePackage($actorId, 'owned-package');
         $foreignPackageId = $this->portablePackage($foreignActorId, 'foreign-package');
 

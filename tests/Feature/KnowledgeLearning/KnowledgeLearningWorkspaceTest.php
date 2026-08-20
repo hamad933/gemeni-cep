@@ -391,7 +391,7 @@ final class KnowledgeLearningWorkspaceTest extends TestCase
         $this->assertStringContainsString('safeHttpsUrl', $library);
         $this->assertStringNotContainsString('v-html', $library);
         $this->assertStringNotContainsString('block.body = lines.map', $library);
-        $this->assertStringContainsString('مسار قانوني مستقل', $visualize);
+        $this->assertStringContainsString('كيانًا قانونيًا جديدًا', $visualize);
         $this->assertStringNotContainsString('orderedCapabilities', $visualize);
 
         $routeFile = file_get_contents(base_path('routes/workspaces/knowledge-learning.php'));

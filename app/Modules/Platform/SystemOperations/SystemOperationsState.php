@@ -218,7 +218,7 @@ final class SystemOperationsState
         }
 
         return $this->safe(function () use ($actorId): array {
-            return DB::table('prompt_package_revisions as revision')
+            return DB::connection()->table('prompt_package_revisions as revision')
                 ->join('prompt_packages as prompt', 'prompt.id', '=', 'revision.prompt_package_id')
                 ->join('portable_packages as package', 'package.id', '=', 'revision.portable_package_id')
                 ->where('prompt.actor_id', $actorId)
@@ -258,7 +258,7 @@ final class SystemOperationsState
         }
 
         return $this->safe(function () use ($actorId): array {
-            return DB::table('imported_ai_results as result')
+            return DB::connection()->table('imported_ai_results as result')
                 ->join('prompt_package_revisions as revision', 'revision.id', '=', 'result.prompt_package_revision_id')
                 ->join('prompt_packages as prompt', 'prompt.id', '=', 'revision.prompt_package_id')
                 ->join('portable_packages as returned_package', 'returned_package.id', '=', 'result.portable_package_id')

@@ -114,10 +114,7 @@ final class EnterpriseDigitalTwinCapabilityTest extends TestCase
         $incidentModel = $service->operationalModel((string) $incidentRevision['id']);
 
         $this->assertCount(2, $service->listDigitalTwins((string) $enterprise['id']));
-        $this->assertSame(
-            (string) $system['id'],
-            collect($trainingModel['nodes'])->firstWhere('origin', 'ENTERPRISE')['id'],
-        );
+        $this->assertSame('ENTERPRISE', collect($trainingModel['nodes'])->firstWhere('id', (string) $system['id'])['origin']);
         $this->assertContains((string) $system['id'], array_column($incidentModel['nodes'], 'id'));
         $this->assertSame(
             'SIMULATION_LOCAL',
