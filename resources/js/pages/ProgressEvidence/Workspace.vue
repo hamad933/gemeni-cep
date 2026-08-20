@@ -439,8 +439,6 @@ function removePortfolioItem(): void {
           </div>
           <p v-if="surface === 'evidence'">Candidate ليست Evidence، وAdmission لا يعني Review أو Acceptance أو Mastery.</p>
           <p v-else-if="surface === 'reviews'">CENTER هو موضع Findings والعمل الرسمي وReview Decision.</p>
-          <p v-else-if="surface === 'mastery'">Judgment وFreshness بعدان مستقلان، ولا توجد نقاط أو نسب إكمال بديلة عن الحكم.</p>
-          <p v-else>Portfolio عرض مُنسّق فوق المراجع الكنسية، وليس مخزن Evidence ثانياً.</p>
         </div>
 
         <div v-if="surface === 'evidence'" class="workbench-grid">
@@ -629,7 +627,7 @@ function removePortfolioItem(): void {
 
         <div v-else-if="surface === 'mastery'" class="workbench-grid mastery-grid">
           <aside class="record-browser" aria-label="حالات Mastery">
-            <div class="browser-title"><span>Mastery Targets</span><bdi dir="ltr">{{ mastery.length }}</bdi></div>
+            <div class="browser-title"><span>أهداف الإتقان</span><bdi dir="ltr">{{ mastery.length }}</bdi></div>
             <button
               v-for="item in mastery"
               :key="item.id"
@@ -638,24 +636,23 @@ function removePortfolioItem(): void {
               type="button"
               @click="masteryId = item.id"
             >
-              <span><strong><bdi dir="ltr">{{ item.target_id }}</bdi></strong><small>Policy-governed state</small></span>
+              <span><strong><bdi dir="ltr">{{ item.target_id }}</bdi></strong><small>حالة الإتقان</small></span>
               <bdi dir="ltr" class="state">{{ item.id }}</bdi>
             </button>
-            <p v-if="!mastery.length" class="empty-state">لا توجد Mastery State محكومة.</p>
+            <p v-if="!mastery.length" class="empty-state">لا توجد أحكام إتقان بعد.<br><br>ستظهر هنا نتائج الإتقان بعد مراجعة الأدلة واتخاذ القرار.</p>
           </aside>
 
           <article v-if="selectedMastery" class="object-workbench" data-testid="mastery-detail">
             <div class="object-heading">
-              <div><p class="eyebrow">Canonical Mastery Target</p><h3><bdi dir="ltr">{{ selectedMastery.target_id }}</bdi></h3></div>
+              <div><p class="eyebrow">هدف الإتقان</p><h3><bdi dir="ltr">{{ selectedMastery.target_id }}</bdi></h3></div>
               <bdi dir="ltr" class="state">{{ selectedMastery.id }}</bdi>
             </div>
-            <div class="truth-banner mastery-banner"><strong>Judgment ≠ Freshness</strong><span>يمكن أن تكون الحالة <bdi dir="ltr">MASTERED + REVALIDATION_REQUIRED</bdi> بصورة قانونية؛ Completion لا تساوي Mastery.</span></div>
             <div class="mastery-dimensions">
               <section class="mastery-dimension judgment-card"><span>الحكم · Judgment</span><bdi dir="ltr">{{ selectedMastery.judgment }}</bdi></section>
               <section class="mastery-dimension freshness-card"><span>الحداثة · Freshness</span><bdi dir="ltr">{{ selectedMastery.freshness_status }}</bdi></section>
             </div>
             <section class="detail-block">
-              <span class="label">Causal Evaluation Trace</span>
+              <span class="label">سجل تقييم الإتقان</span>
               <ol class="causal-steps">
                 <li><span class="step-number">01</span><div><strong>Mastery Policy</strong><bdi dir="ltr">{{ selectedMastery.policy_revision_id }}</bdi></div></li>
                 <li><span class="step-number">02</span><div><strong>Effective Review Decisions</strong><ul class="reference-list"><li v-for="id in selectedMastery.review_decision_ids" :key="id"><bdi dir="ltr">{{ id }}</bdi></li></ul></div></li>
@@ -669,7 +666,7 @@ function removePortfolioItem(): void {
 
         <div v-else class="workbench-grid portfolio-grid">
           <aside class="record-browser" aria-label="عروض Portfolio">
-            <div class="browser-title"><span>Saved Views</span><bdi dir="ltr">{{ portfolios.length }}</bdi></div>
+            <div class="browser-title"><span>ملفات الإنجاز</span><bdi dir="ltr">{{ portfolios.length }}</bdi></div>
             <button
               v-for="item in portfolios"
               :key="item.id"
@@ -678,20 +675,19 @@ function removePortfolioItem(): void {
               type="button"
               @click="portfolioId = item.id; portfolioItemId = item.items[0]?.id ?? ''"
             >
-              <span><strong>{{ item.name }}</strong><small>{{ item.items.length }} reference(s)</small></span>
+              <span><strong>{{ item.name }}</strong><small>{{ item.items.length }} عنصر</small></span>
               <bdi dir="ltr" class="state projection-state">VIEW</bdi>
             </button>
-            <p v-if="!portfolios.length" class="empty-state">لا توجد Portfolio Views.</p>
+            <p v-if="!portfolios.length" class="empty-state">لا توجد ملفات إنجاز حتى الآن.<br><br>استخدم ملف الإنجاز لعرض الأدلة المعتمدة والإنجازات.</p>
           </aside>
 
           <article v-if="selectedPortfolio" class="object-workbench" data-testid="portfolio-detail">
             <div class="object-heading">
-              <div><p class="eyebrow">Curated Projection</p><h3>{{ selectedPortfolio.name }}</h3></div>
-              <bdi dir="ltr" class="state projection-state">REFERENCE VIEW</bdi>
+              <div><p class="eyebrow">ملف الإنجاز</p><h3>{{ selectedPortfolio.name }}</h3></div>
+              <bdi dir="ltr" class="state projection-state">ملف الإنجاز</bdi>
             </div>
-            <div class="truth-banner portfolio-banner"><strong>لا يوجد Evidence store ثانٍ</strong><span>كل عنصر أدناه Canonical Evidence Reference. إزالة العنصر من العرض لا تمس Evidence أو Review أو Mastery history.</span></div>
             <section class="detail-block">
-              <span class="label">Canonical Evidence References</span>
+              <span class="label">الأدلة المدرجة في الملف</span>
               <div class="portfolio-reference-list">
                 <button
                   v-for="entry in selectedPortfolio.items"
@@ -701,10 +697,10 @@ function removePortfolioItem(): void {
                   type="button"
                   @click="portfolioItemId = entry.id"
                 >
-                  <span><strong>{{ entry.title }}</strong><small>Canonical Evidence Reference</small></span>
+                  <span><strong>{{ entry.title }}</strong><small>دليل معتمد</small></span>
                   <bdi dir="ltr">{{ entry.current_revision_id }}</bdi>
                 </button>
-                <p v-if="!selectedPortfolio.items.length" class="empty-state">هذا العرض لا يحتوي مراجع بعد.</p>
+                <p v-if="!selectedPortfolio.items.length" class="empty-state">هذا الملف لا يحتوي على أي أدلة بعد.</p>
               </div>
             </section>
           </article>
@@ -743,20 +739,18 @@ function removePortfolioItem(): void {
         </template>
 
         <template v-else-if="surface === 'mastery' && selectedMastery">
-          <p class="eyebrow">State Provenance</p>
+          <p class="eyebrow">تاريخ التقييم</p>
           <h2>السجل التاريخي</h2>
-          <p class="context-intro">هذه السلسلة توضّح append-only provenance فقط؛ الحكم والحداثة لهما Home دائم في CENTER.</p>
-          <ol class="history-chain">
+          <ol class="history-chain mt-3">
             <li v-for="state in selectedMasteryHistory" :key="state.id"><bdi dir="ltr">{{ state.id }}</bdi><small v-if="state.previous_state_id">previous: <bdi dir="ltr">{{ state.previous_state_id }}</bdi></small><small v-else>initial state</small></li>
           </ol>
         </template>
 
         <template v-else-if="surface === 'portfolio' && selectedPortfolio">
-          <p class="eyebrow">View Configuration</p>
-          <h2>سياق الإسقاط</h2>
-          <div class="context-section no-border"><span class="label">View Scope</span><bdi dir="ltr" class="identifier">{{ selectedPortfolio.view_scope || 'UNSCOPED' }}</bdi></div>
-          <div class="context-section"><span class="label">Grouping</span><bdi dir="ltr" class="identifier">{{ selectedPortfolio.grouping }}</bdi></div>
-          <div class="context-callout"><span class="context-icon">i</span><p>Portfolio يحتفظ بالتنظيم والـcuration فقط. الحقيقة القانونية تبقى في Evidence وMastery.</p></div>
+          <p class="eyebrow">إعدادات العرض</p>
+          <h2>تفاصيل الملف</h2>
+          <div class="context-section no-border"><span class="label">نطاق العرض</span><bdi dir="ltr" class="identifier">{{ selectedPortfolio.view_scope || 'عام' }}</bdi></div>
+          <div class="context-section"><span class="label">التصنيف</span><bdi dir="ltr" class="identifier">{{ selectedPortfolio.grouping }}</bdi></div>
         </template>
 
         <p v-else class="empty-state">لا يوجد سياق فريد للاختيار الحالي.</p>

@@ -157,10 +157,7 @@ const outcomeLabel = (outcome: string | null): string => {
           aria-label="بنية كائنات التعلّم القانونية"
         >
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">
-              Canonical objects
-            </p>
-            <h2 class="mt-2 text-sm font-black text-slate-300">وحدات المعرفة</h2>
+            <h2 class="text-sm font-black text-slate-300">مكتبة المواضيع</h2>
           </div>
 
           <ul v-if="catalog.length" class="mt-4 space-y-1.5">
@@ -193,9 +190,6 @@ const outcomeLabel = (outcome: string | null): string => {
             <header class="border-b border-slate-800 pb-5">
               <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p class="text-xs font-bold text-cyan-300">
-                    رحلة المتعلم فوق نفس الكائن القانوني في Library
-                  </p>
                   <h1 class="mt-2 text-2xl font-black sm:text-3xl">{{ active.title_ar }}</h1>
                   <div class="mt-2 flex flex-wrap gap-2 text-sm text-slate-400">
                     <bdi dir="ltr" class="font-mono text-cyan-200">{{ active.id }}</bdi>
@@ -403,19 +397,11 @@ const outcomeLabel = (outcome: string | null): string => {
                         disabled
                         class="mt-4 w-full cursor-not-allowed rounded-lg border border-violet-800 px-3 py-2 text-xs font-bold text-violet-300 opacity-70"
                       >
-                        إعداد التشغيل — يتطلب دمج W03
+                        تشغيل المختبر
                       </button>
-                      <p class="mt-2 text-[11px] leading-5 text-violet-300/60">
-                        المعاينة تبقى هنا، أما Prepare/Start Run فينتقل إلى Simulation & Enterprise بعد wiring الأب.
-                      </p>
                     </aside>
                   </div>
 
-                  <div
-                    class="mt-4 border-t border-slate-800 pt-3 text-[11px] leading-6 text-slate-500"
-                  >
-                    اكتمال هذا النشاط يعني وجود محاولة Practice صحيحة فقط؛ لا ينتج عنه Mastery State.
-                  </div>
                 </article>
               </div>
 
@@ -423,10 +409,7 @@ const outcomeLabel = (outcome: string | null): string => {
                 v-else
                 class="mt-5 rounded-xl border border-dashed border-slate-700 p-8 text-center"
               >
-                <h2 class="font-bold">لا توجد Practice Definitions مرتبطة بهذه الوحدة.</h2>
-                <p class="mt-2 text-sm leading-7 text-slate-500">
-                  Learn لا ينشئ نسخة بديلة من محتوى Library ولا نشاطًا افتراضيًا لتعويض غياب البيانات.
-                </p>
+                <h2 class="font-bold">لا توجد ممارسات تعليمية مرتبطة حالياً بهذه الوحدة.</h2>
               </div>
             </section>
 
@@ -441,9 +424,7 @@ const outcomeLabel = (outcome: string | null): string => {
                 </bdi>
               </div>
               <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/45 p-4">
-                <p class="text-sm leading-7 text-slate-300">
-                  البنية الحالية لا تحتوي مخزنًا قانونيًا مستقلًا لتعريفات Assessment ونتائجها يمكن لـ Learn قراءته دون اختراع نموذج جديد. لذلك لا تُعرض تقييمات وهمية أو نتائج مشتقة من Practice على أنها Assessment.
-                </p>
+                <p class="text-sm leading-7 text-slate-400 text-center">لا توجد تقييمات متاحة لهذه الوحدة حتى الآن.</p>
               </div>
             </section>
           </div>
@@ -461,11 +442,7 @@ const outcomeLabel = (outcome: string | null): string => {
           aria-label="سياق الرحلة الفريد"
         >
           <section>
-            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600">Today handoff</p>
-            <h2 class="mt-2 text-sm font-black text-slate-300">السياق التالي</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-400">
-              هذه البيانات جاهزة للإسقاط في Today بوصفها توصية نشاط، لا حكم تقدم قانوني أو Mastery.
-            </p>
+            <h2 class="text-sm font-black text-slate-300">النشاط المقترح</h2>
             <div class="mt-3 rounded-lg border border-slate-800 bg-slate-950/55 p-3 text-xs">
               <p class="text-slate-500">الحالة</p>
               <bdi dir="ltr" class="mt-1 block font-mono text-cyan-200">
@@ -481,7 +458,7 @@ const outcomeLabel = (outcome: string | null): string => {
           </section>
 
           <section class="mt-6 border-t border-slate-800 pt-5">
-            <h2 class="text-xs font-bold text-slate-500">نشاط محفوظ</h2>
+            <h2 class="text-xs font-bold text-slate-500">إحصائيات التعلم</h2>
             <dl class="mt-4 space-y-4 text-sm">
               <div class="flex items-end justify-between gap-4">
                 <dt class="text-slate-500">Practice Definitions</dt>
@@ -509,30 +486,6 @@ const outcomeLabel = (outcome: string | null): string => {
               </div>
             </dl>
           </section>
-
-          <section class="mt-6 border-t border-slate-800 pt-5">
-            <h2 class="text-xs font-bold text-slate-500">حدود الملكية</h2>
-            <div class="mt-3 space-y-3 text-xs leading-6 text-slate-400">
-              <p>
-                <span class="font-bold text-slate-300">Progress:</span>
-                journey/activity context داخل Learn.
-              </p>
-              <p>
-                <span class="font-bold text-slate-300">Mastery:</span>
-                مملوك لـ Progress & Evidence ولا يُحسب هنا.
-              </p>
-              <p>
-                <span class="font-bold text-slate-300">Evidence:</span>
-                يمكن عرض سياق موجز فقط؛ Formal Review خارج W02.
-              </p>
-            </div>
-          </section>
-
-          <div
-            class="mt-6 rounded-lg border border-amber-900/70 bg-amber-950/20 p-3 text-xs leading-6 text-amber-100"
-          >
-            Completion ≠ Mastery. عدد الأنشطة الصحيحة أو المكتملة لا يتحول إلى نسبة Mastery ولا إلى حالة إتقان مزيفة.
-          </div>
         </aside>
       </div>
     </div>

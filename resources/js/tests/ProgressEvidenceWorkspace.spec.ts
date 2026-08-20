@@ -159,7 +159,7 @@ describe('Progress & Evidence governed workspace', () => {
     expect(detail.text()).toContain('MASTERED');
     expect(detail.text()).toContain('الحداثة · Freshness');
     expect(detail.text()).toContain('REVALIDATION_REQUIRED');
-    expect(detail.text()).toContain('Judgment ≠ Freshness');
+    expect(detail.text()).not.toContain('Judgment ≠ Freshness');
     expect(detail.text()).not.toContain('%');
     expect(detail.text()).not.toContain('نقطة');
   });
@@ -170,7 +170,7 @@ describe('Progress & Evidence governed workspace', () => {
     const center = wrapper.get('[data-testid="portfolio-detail"]');
     expect(center.text()).toContain('تحليل المصادقة المحكوم');
     expect(center.text()).toContain('revision-1');
-    expect(center.text()).toContain('Canonical Evidence Reference');
+    expect(center.text()).toContain('دليل معتمد');
     expect(center.text()).not.toContain('ACTIVE');
     expect(center.text()).not.toContain('MASTERED');
 
