@@ -2,7 +2,7 @@ import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
-import { createApp, h, type DefineComponent } from 'vue';
+import { createSSRApp, h, type DefineComponent } from 'vue';
 
 createInertiaApp({
   title: (title) => (title ? `${title} — منصة الأمن السيبراني` : 'منصة الأمن السيبراني'),
@@ -12,9 +12,13 @@ createInertiaApp({
       import.meta.glob('./pages/**/*.vue'),
     ) as Promise<DefineComponent>,
   setup({ el, App, props, plugin }) {
-    createApp({ render: () => h(App, props) })
-      .use(plugin)
-      .mount(el);
+    const app = createSSRApp({ render: () => h(App, props) }).use(plugin);
+
+    if (el) {
+      app.mount(el);
+    }
+
+    return app;
   },
   progress: { color: '#22d3ee', showSpinner: true },
 });
